@@ -19,7 +19,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="UPGRATED"
+            android:text="ASCEND"
             android:textColor="#98A2B3"
             android:textSize="10sp"
             android:fontFamily="monospace"

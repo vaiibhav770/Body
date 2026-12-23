@@ -41,6 +41,6 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, '127.0.0.1', () => {
-  console.log(`upgrated running locally at http://127.0.0.1:${PORT}`);
+  console.log(`Ascend running locally at http://127.0.0.1:${PORT}`);
   console.log('Zero photo storage: physique pics stay strictly in browser RAM.');
 });

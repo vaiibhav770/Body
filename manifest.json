@@ -1,6 +1,6 @@
 {
-  "name": "upgrated — Physique, Calisthenics & Fatigue Tracker",
-  "short_name": "upgrated",
+  "name": "Ascend — Physique, Calisthenics & Fatigue Tracker",
+  "short_name": "Ascend",
   "description": "On-device physique check-ins, equipment-aware workouts, calisthenics skill progressions, streaks, and fatigue rep counter.",
   "start_url": "./index.html",
   "scope": "./",

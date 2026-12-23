@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>upgrated — Physique, Calisthenics & Fatigue Tracker</title>
+  <title>Ascend — Physique, Calisthenics & Fatigue Tracker</title>
   <meta name="description" content="On-device physique photo comparison, equipment-aware workout suggestions, calisthenics skill progressions, streak tracker, and fatigue rep counter." />
   <meta name="theme-color" content="#090b0f" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="upgrated" />
+  <meta name="apple-mobile-web-app-title" content="Ascend" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <link rel="apple-touch-icon" href="icon.svg" />
@@ -20,18 +20,13 @@
     <aside class="sidebar" aria-label="Main navigation">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M6.5 6.5h11"></path>
-            <path d="M6.5 17.5h11"></path>
-            <path d="M3 10v4"></path>
-            <path d="M21 10v4"></path>
-            <path d="M6.5 12h11"></path>
-            <path d="M6.5 6.5v11"></path>
-            <path d="M17.5 6.5v11"></path>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4.5 18.5L12 5.5l7.5 13" stroke="currentColor" stroke-width="2.6"></path>
+            <path d="M8.5 15.8L12 11.4l3.5 4.4" stroke="currentColor" stroke-width="2.1"></path>
           </svg>
         </div>
         <div>
-          <div class="brand-name">upgrated</div>
+          <div class="brand-name">Ascend</div>
           <div class="brand-sub">Physique &amp; Skills</div>
         </div>
       </div>
@@ -82,7 +77,7 @@
           </div>
           <p>100% on-device. Choose to keep check-ins locally or wipe pics anytime.</p>
           <button class="btn-ghost-sm" id="openPrivacyBtn">Storage Inspector</button>
-          <div class="sidebar-version" id="sidebarVersion">upgrated v1.1.0</div>
+          <div class="sidebar-version" id="sidebarVersion">Ascend v1.2.0</div>
         </div>
       </div>
     </aside>
@@ -92,7 +87,7 @@
       <!-- Top Bar -->
       <header class="topbar">
         <div class="topbar-left">
-          <div class="mobile-brand">upgrated</div>
+          <div class="mobile-brand">Ascend</div>
           <h1 class="page-title" id="pageTitle">Overview</h1>
         </div>
 
@@ -118,7 +113,7 @@
         <div class="update-banner hidden" id="updateBanner" role="status">
           <div class="update-banner-text">
             <span class="badge badge-lime">UPDATE</span>
-            <span id="updateBannerMsg">A newer version of upgrated is available.</span>
+            <span id="updateBannerMsg">A newer version of Ascend is available.</span>
           </div>
           <div class="update-banner-actions">
             <a class="btn-primary" id="updateDownloadBtn" href="#" target="_blank" rel="noopener">Download</a>
@@ -724,7 +719,7 @@
       </div>
       <div class="modal-body">
         <div class="inspector-box">
-          <div class="inspector-row"><span>App Version</span><strong id="inspectorAppVersion">v1.1.0</strong></div>
+          <div class="inspector-row"><span>App Version</span><strong id="inspectorAppVersion">v1.2.0</strong></div>
           <div class="inspector-row"><span>Saved Check-Ins (IndexedDB)</span><strong id="inspectorCheckinCount">0 entries</strong></div>
           <div class="inspector-row"><span>Saved Physique Photos (On-Device)</span><strong id="inspectorPhotoCount">0 photos</strong></div>
           <div class="inspector-row"><span>Server / Cloud Uploads</span><strong class="accent-text">0 (100% Offline)</strong></div>

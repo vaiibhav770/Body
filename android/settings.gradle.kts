@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "upgrated"
+rootProject.name = "Ascend"
 include(":app")

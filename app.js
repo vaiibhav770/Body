@@ -1,4 +1,4 @@
-/* upgrated — Core Application Logic
+/* Ascend — Core Application Logic
  * PRIVACY GUARANTEE:
  * Everything runs 100% on-device with zero server or cloud uploads.
  * Users control whether physique photos are kept locally in IndexedDB
@@ -257,7 +257,7 @@
       btn.classList.toggle('active', btn.dataset.view === viewId);
     });
 
-    document.getElementById('pageTitle').textContent = VIEW_TITLES[viewId] || 'upgrated';
+    document.getElementById('pageTitle').textContent = VIEW_TITLES[viewId] || 'Ascend';
     if (viewId === 'dashboard') renderDashboard();
   }
 
@@ -974,7 +974,7 @@
       const wt = document.getElementById('checkinWeight').value.trim();
       const ws = document.getElementById('checkinWaist').value.trim();
       const text = [
-        `upgrated Check-In (${dateStr} • ${ramState.activePose} pose)`,
+        `Ascend Check-In (${dateStr} • ${ramState.activePose} pose)`,
         wt ? `Weight: ${wt}` : '',
         ws ? `Waist: ${ws}` : '',
         checks.length ? checks.join('\n') : '- No checklist items selected',
@@ -1666,7 +1666,7 @@
   }
 
   // ===================== NATIVE WIDGET BRIDGE & AUTO UPDATE CHECK =====================
-  const APP_VERSION = '1.1.0';
+  const APP_VERSION = '1.2.0';
   const GITHUB_RELEASES_API = 'https://api.github.com/repos/vaiibhav770/Body/releases/latest';
 
   function syncNativeWidget() {
@@ -1701,7 +1701,7 @@
   function renderAppVersion() {
     const v = getLocalAppVersion();
     const sideEl = document.getElementById('sidebarVersion');
-    if (sideEl) sideEl.textContent = `upgrated v${v}`;
+    if (sideEl) sideEl.textContent = `Ascend v${v}`;
     const inspEl = document.getElementById('inspectorAppVersion');
     if (inspEl) inspEl.textContent = `v${v}`;
   }

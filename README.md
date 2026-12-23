@@ -1,4 +1,4 @@
-# upgrated — Physique, Calisthenics & Fatigue Tracker
+# Ascend — Physique, Calisthenics & Fatigue Tracker
 
 A fast, zero-dependency, offline-first web app built for physique check-ins, equipment-aware workouts, calisthenics skill progressions, daily streaks, and high-rep fatigue tracking.
 

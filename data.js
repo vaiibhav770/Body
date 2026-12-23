@@ -1,4 +1,4 @@
-// upgrated — Exercise & Calisthenics Skill Datasets (100% local, zero network)
+// Ascend — Exercise & Calisthenics Skill Datasets (100% local, zero network)
 
 window.FORGE_DATA = {
   equipmentOptions: [

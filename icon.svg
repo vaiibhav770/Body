@@ -1,11 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#090b0f"/>
-  <rect x="44" y="44" width="424" height="424" rx="88" fill="#151a23" stroke="#232a37" stroke-width="10"/>
-  <g fill="none" stroke="#b6ff2e" stroke-width="34" stroke-linecap="round" stroke-linejoin="round">
-    <line x1="146" y1="256" x2="366" y2="256"/>
-    <line x1="146" y1="158" x2="146" y2="354"/>
-    <line x1="366" y1="158" x2="366" y2="354"/>
-    <line x1="100" y1="204" x2="100" y2="308"/>
-    <line x1="412" y1="204" x2="412" y2="308"/>
-  </g>
+  <rect width="512" height="512" rx="112" fill="#090B0F"/>
+  <rect x="36" y="36" width="440" height="440" rx="92" fill="#0F1218" stroke="#252B36" stroke-width="8"/>
+  <!-- Minimalist Ascend peak / stylized A monogram (monochrome + lime accent) -->
+  <path d="M138 358 L256 140 L374 358" fill="none" stroke="#FFFFFF" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Inner ascending chevron bar in lime-volt -->
+  <path d="M196 312 L256 238 L316 312" fill="none" stroke="#B6FF2E" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Precision apex dot -->
+  <circle cx="256" cy="116" r="14" fill="#B6FF2E"/>
 </svg>

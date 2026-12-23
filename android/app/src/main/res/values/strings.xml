@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">upgrated</string>
-    <string name="widget_name">upgrated Streak &amp; Reps</string>
+    <string name="app_name">Ascend</string>
+    <string name="widget_name">Ascend Streak &amp; Reps</string>
     <string name="widget_description">Nothing-style minimal widget showing your daily streak and fatigue reps.</string>
 </resources>

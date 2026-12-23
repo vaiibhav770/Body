@@ -125,6 +125,6 @@ class MainActivity : AppCompatActivity() {
         }
 
         @JavascriptInterface
-        fun getAppVersion(): String = "1.1.0"
+        fun getAppVersion(): String = "1.2.0"
     }
 }
