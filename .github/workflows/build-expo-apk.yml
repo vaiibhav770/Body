@@ -38,15 +38,15 @@ jobs:
       - name: Generate Android project (Expo Prebuild)
         run: npx expo prebuild --platform android --non-interactive --clean
 
-      - name: Build Debug APK
+      - name: Build Standalone Release APK
         working-directory: ascend-expo/android
         run: |
           chmod +x ./gradlew
-          ./gradlew assembleDebug --no-daemon --stacktrace
+          ./gradlew assembleRelease --no-daemon --stacktrace
 
       - name: Rename APK
         working-directory: .
-        run: cp ascend-expo/android/app/build/outputs/apk/debug/app-debug.apk ascend-expo.apk
+        run: cp ascend-expo/android/app/build/outputs/apk/release/app-release.apk ascend-expo.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
