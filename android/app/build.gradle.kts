@@ -11,8 +11,8 @@ android {
         applicationId = "com.upgrated.app"
         minSdk = 26
         targetSdk = 34
-        versionCode = 4
-        versionName = "1.3.0"
+        versionCode = 5
+        versionName = "1.3.1"
     }
 
     val keystorePath = System.getenv("ASCEND_KEYSTORE_PATH")

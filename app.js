@@ -1682,7 +1682,7 @@
   }
 
   // ===================== NATIVE WIDGET BRIDGE & AUTO UPDATE CHECK =====================
-  const APP_VERSION = '1.3.0';
+  const APP_VERSION = '1.3.1';
   const GITHUB_RELEASES_API = 'https://api.github.com/repos/vaiibhav770/Body/releases/latest';
 
   function syncNativeWidget() {
@@ -2031,13 +2031,31 @@
       activeMuscleId = sideMuscles[0]?.[0] || 'chest';
     }
 
-    // Quick muscle selector pills
+    // Quick muscle selector pills (clean short labels so nothing collides with Front/Back)
+    const SHORT_MUSCLE_LABELS = {
+      chest: 'Chest',
+      front_delts: 'Delts',
+      biceps: 'Biceps',
+      forearms: 'Forearms',
+      abs: 'Abs',
+      obliques: 'Obliques',
+      quads: 'Quads',
+      calves: 'Calves',
+      traps: 'Traps',
+      rear_delts: 'Rear Delts',
+      lats: 'Lats',
+      upper_back: 'Upper Back',
+      triceps: 'Triceps',
+      lower_back: 'Lower Back',
+      glutes: 'Glutes',
+      hamstrings: 'Hamstrings'
+    };
     const chipsEl = document.getElementById('muscleQuickChips');
     chipsEl.innerHTML = '';
     sideMuscles.forEach(([id, m]) => {
       const btn = document.createElement('button');
       btn.className = `chip${activeMuscleId === id ? ' active' : ''}`;
-      btn.textContent = m.name.split(' ')[0];
+      btn.textContent = SHORT_MUSCLE_LABELS[id] || m.name.split(' ')[0];
       btn.addEventListener('click', () => {
         activeMuscleId = id;
         renderBodyMap();

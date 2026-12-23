@@ -84,7 +84,7 @@
           </div>
           <p>100% on-device. Choose to keep check-ins locally or wipe pics anytime.</p>
           <button class="btn-ghost-sm" id="openPrivacyBtn">Storage Inspector</button>
-          <div class="sidebar-version" id="sidebarVersion">Ascend v1.3.0</div>
+          <div class="sidebar-version" id="sidebarVersion">Ascend v1.3.1</div>
         </div>
       </div>
     </aside>
@@ -94,15 +94,20 @@
       <!-- Top Bar -->
       <header class="topbar">
         <div class="topbar-left">
-          <div class="mobile-brand">Ascend</div>
+          <div class="mobile-brand">
+            <span class="mobile-brand-mark" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4.5 18.5L12 5.5l7.5 13" stroke="currentColor" stroke-width="2.6"></path>
+                <path d="M8.5 15.8L12 11.4l3.5 4.4" stroke="currentColor" stroke-width="2.1"></path>
+              </svg>
+            </span>
+            <span>Ascend</span>
+          </div>
           <h1 class="page-title" id="pageTitle">Overview</h1>
         </div>
 
         <div class="topbar-right">
-          <div class="status-pill privacy-pill" id="topbarPrivacyPill" title="Zero photos stored in browser storage or server">
-            <span class="dot dot-green"></span>
-            <span id="privacyPillText">Photos: 0 saved</span>
-          </div>
+          <span class="sr-only" id="privacyPillText">Photos: 0 saved</span>
           <button class="status-pill streak-pill" id="topbarStreakBtn" title="View streak details">
             <span class="flame" aria-hidden="true">🔥</span>
             <span id="topbarStreakCount">0</span>
@@ -265,8 +270,8 @@
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
               </div>
               <div>
-                <strong id="privacyModeTitle">Your Storage, Your Choice — 100% On-Device</strong>
-                <p id="privacyModeDesc">Nothing is ever uploaded to any server. Choose whether to save physique check-ins &amp; photos locally on your device for day-by-day comparisons, or wipe photos anytime while keeping your progress data.</p>
+                <strong id="privacyModeTitle">100% On-Device Storage</strong>
+                <p id="privacyModeDesc">Zero cloud uploads. Save check-ins with or without photos, or wipe anytime.</p>
               </div>
             </div>
             <div class="privacy-banner-actions">
@@ -849,7 +854,7 @@
                     <button class="rpe-btn" data-rpe="4">Easy</button>
                     <button class="rpe-btn" data-rpe="6">Moderate</button>
                     <button class="rpe-btn active" data-rpe="8">Hard</button>
-                    <button class="rpe-btn" data-rpe="9">Near Fail</button>
+                    <button class="rpe-btn" data-rpe="9">Near</button>
                     <button class="rpe-btn" data-rpe="10">Failure</button>
                   </div>
                   <div class="fatigue-meter">
@@ -979,7 +984,7 @@
       </div>
       <div class="modal-body">
         <div class="inspector-box">
-          <div class="inspector-row"><span>App Version</span><strong id="inspectorAppVersion">v1.3.0</strong></div>
+          <div class="inspector-row"><span>App Version</span><strong id="inspectorAppVersion">v1.3.1</strong></div>
           <div class="inspector-row"><span>Saved Check-Ins (IndexedDB)</span><strong id="inspectorCheckinCount">0 entries</strong></div>
           <div class="inspector-row"><span>Saved Physique Photos (On-Device)</span><strong id="inspectorPhotoCount">0 photos</strong></div>
           <div class="inspector-row"><span>Server / Cloud Uploads</span><strong class="accent-text">0 (100% Offline)</strong></div>

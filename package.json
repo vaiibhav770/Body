@@ -1,6 +1,6 @@
 {
   "name": "ascend-physique-calisthenics",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "private": true,
   "description": "Zero-retention physique tracker, equipment-aware routine builder, calisthenics skills academy, streak system, and fatigue counter.",
   "scripts": {
