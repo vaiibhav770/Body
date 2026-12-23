@@ -1611,10 +1611,13 @@
     });
 
     const pModal = document.getElementById('privacyModal');
-    document.getElementById('openPrivacyBtn').addEventListener('click', () => {
+    const openInspector = () => {
       updateStorageInspectorBadge();
       pModal.classList.remove('hidden');
-    });
+    };
+    document.getElementById('openPrivacyBtn').addEventListener('click', openInspector);
+    const topInfoBtn = document.getElementById('topbarInfoBtn');
+    if (topInfoBtn) topInfoBtn.addEventListener('click', openInspector);
     document.getElementById('closePrivacyModalBtn').addEventListener('click', () => pModal.classList.add('hidden'));
     document.getElementById('closePrivacyOkBtn').addEventListener('click', () => pModal.classList.add('hidden'));
 
