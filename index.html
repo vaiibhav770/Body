@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>upgrated — Physique, Calisthenics & Fatigue Tracker</title>
+  <meta name="description" content="On-device physique photo comparison, equipment-aware workout suggestions, calisthenics skill progressions, streak tracker, and fatigue rep counter." />
+  <meta name="theme-color" content="#090b0f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="upgrated" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Navigation (Desktop) -->
+    <aside class="sidebar" aria-label="Main navigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6.5 6.5h11"></path>
+            <path d="M6.5 17.5h11"></path>
+            <path d="M3 10v4"></path>
+            <path d="M21 10v4"></path>
+            <path d="M6.5 12h11"></path>
+            <path d="M6.5 6.5v11"></path>
+            <path d="M17.5 6.5v11"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">upgrated</div>
+          <div class="brand-sub">Physique &amp; Skills</div>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+          </span>
+          <span>Overview</span>
+        </button>
+
+        <button class="nav-item" data-view="physique">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+          </span>
+          <span>Physique Lab</span>
+          <span class="nav-pill privacy-dot" id="sidebarPhysiqueBadge" title="Local on-device storage you control">LOCAL</span>
+        </button>
+
+        <button class="nav-item" data-view="routine">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+          </span>
+          <span>Smart Routine</span>
+        </button>
+
+        <button class="nav-item" data-view="skills">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+          </span>
+          <span>Calisthenics</span>
+        </button>
+
+        <button class="nav-item" data-view="fatigue">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          </span>
+          <span>Fatigue Counter</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="privacy-card-mini">
+          <div class="privacy-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            <span>You Control Storage</span>
+          </div>
+          <p>100% on-device. Choose to keep check-ins locally or wipe pics anytime.</p>
+          <button class="btn-ghost-sm" id="openPrivacyBtn">Storage Inspector</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrap">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="mobile-brand">upgrated</div>
+          <h1 class="page-title" id="pageTitle">Overview</h1>
+        </div>
+
+        <div class="topbar-right">
+          <div class="status-pill privacy-pill" id="topbarPrivacyPill" title="Zero photos stored in browser storage or server">
+            <span class="dot dot-green"></span>
+            <span id="privacyPillText">Photos: 0 saved</span>
+          </div>
+          <button class="status-pill streak-pill" id="topbarStreakBtn" title="View streak details">
+            <span class="flame" aria-hidden="true">🔥</span>
+            <span id="topbarStreakCount">0</span>
+            <span class="muted-label">day streak</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Scrollable Content Area -->
+      <main class="content">
+        <!-- ===================== OVERVIEW ===================== -->
+        <section class="view active" id="view-dashboard">
+          <div class="hero-grid">
+            <!-- Streak Hero Card -->
+            <div class="card hero-streak-card">
+              <div class="card-head-inline">
+                <div>
+                  <div class="eyebrow">CONSISTENCY ENGINE</div>
+                  <h2 class="hero-stat-title">
+                    <span id="heroStreakNum">0</span>-Day Streak
+                  </h2>
+                  <p class="subtext" id="heroStreakMessage">Log a workout, skill practice, or fatigue set to ignite your streak.</p>
+                </div>
+                <button class="btn-primary" id="quickCheckInBtn">Log Today</button>
+              </div>
+
+              <div class="week-strip" id="weekStrip" aria-label="Weekly streak activity"></div>
+
+              <div class="streak-metrics">
+                <div class="mini-metric">
+                  <span class="mini-label">Longest Streak</span>
+                  <span class="mini-value" id="longestStreakVal">0 days</span>
+                </div>
+                <div class="mini-metric">
+                  <span class="mini-label">Total Active Days</span>
+                  <span class="mini-value" id="totalDaysVal">0</span>
+                </div>
+                <div class="mini-metric">
+                  <span class="mini-label">Today's Status</span>
+                  <span class="mini-value" id="todayStatusVal">Pending</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 28-Day Heatmap Card -->
+            <div class="card heatmap-card">
+              <div class="card-head-inline">
+                <div>
+                  <div class="eyebrow">LAST 28 DAYS</div>
+                  <h3>Activity Heatmap</h3>
+                </div>
+                <span class="badge badge-subtle" id="heatmapSummary">0 / 28 days</span>
+              </div>
+              <div class="heatmap-grid" id="heatmapGrid"></div>
+              <div class="heatmap-legend">
+                <span>Rest</span>
+                <span class="heat-cell lvl-1"></span>
+                <span class="heat-cell lvl-2"></span>
+                <span class="heat-cell lvl-3"></span>
+                <span>High Output</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick KPI Row -->
+          <div class="kpi-grid">
+            <div class="card kpi-card" data-jump="fatigue">
+              <div class="kpi-label">Fatigue Reps Today</div>
+              <div class="kpi-value accent-text" id="kpiRepsToday">0</div>
+              <div class="kpi-foot" id="kpiSetsToday">0 sets logged</div>
+            </div>
+            <div class="card kpi-card" data-jump="skills">
+              <div class="kpi-label">Calisthenics Progress</div>
+              <div class="kpi-value" id="kpiSkillsProgress">0/7</div>
+              <div class="kpi-foot" id="kpiSkillsSub">skills started</div>
+            </div>
+            <div class="card kpi-card" data-jump="routine">
+              <div class="kpi-label">Active Routine</div>
+              <div class="kpi-value kpi-value-sm" id="kpiRoutine">Push / Pull / Legs</div>
+              <div class="kpi-foot" id="kpiEquipmentCount">Bodyweight + selected gear</div>
+            </div>
+            <div class="card kpi-card" data-jump="physique">
+              <div class="kpi-label">Physique Check-Ins</div>
+              <div class="kpi-value kpi-value-sm" id="kpiPhotosRam">0 saved</div>
+              <div class="kpi-foot" id="kpiPhotosSub">On-device • 0 cloud</div>
+            </div>
+          </div>
+
+          <!-- Quick Action Launchers -->
+          <div class="section-heading">
+            <h3>Jump Into a Session</h3>
+          </div>
+          <div class="launcher-grid">
+            <button class="card launcher-card" data-jump="physique">
+              <div class="launcher-icon icon-teal">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+              </div>
+              <div class="launcher-body">
+                <div class="launcher-title">Compare Physique Pics</div>
+                <div class="launcher-desc">Private side-by-side &amp; slider analysis with zero data saved.</div>
+              </div>
+              <span class="launcher-arrow">→</span>
+            </button>
+
+            <button class="card launcher-card" data-jump="routine">
+              <div class="launcher-icon icon-lime">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+              </div>
+              <div class="launcher-body">
+                <div class="launcher-title">Generate Today's Workout</div>
+                <div class="launcher-desc">Tailored exercises matching your exact split &amp; gear.</div>
+              </div>
+              <span class="launcher-arrow">→</span>
+            </button>
+
+            <button class="card launcher-card" data-jump="skills">
+              <div class="launcher-icon icon-amber">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+              </div>
+              <div class="launcher-body">
+                <div class="launcher-title">Train a Calisthenics Skill</div>
+                <div class="launcher-desc">Handstand, Muscle-Up, L-Sit, Front Lever, Planche &amp; more.</div>
+              </div>
+              <span class="launcher-arrow">→</span>
+            </button>
+
+            <button class="card launcher-card" data-jump="fatigue">
+              <div class="launcher-icon icon-rose">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              </div>
+              <div class="launcher-body">
+                <div class="launcher-title">Start Fatigue Counter</div>
+                <div class="launcher-desc">Push-ups, pull-ups &amp; dips with RPE &amp; drop-off tracking.</div>
+              </div>
+              <span class="launcher-arrow">→</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- ===================== PHYSIQUE LAB ===================== -->
+        <section class="view" id="view-physique">
+          <div class="privacy-banner">
+            <div class="privacy-banner-left">
+              <div class="shield-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+              </div>
+              <div>
+                <strong id="privacyModeTitle">Your Storage, Your Choice — 100% On-Device</strong>
+                <p id="privacyModeDesc">Nothing is ever uploaded to any server. Choose whether to save physique check-ins &amp; photos locally on your device for day-by-day comparisons, or wipe photos anytime while keeping your progress data.</p>
+              </div>
+            </div>
+            <div class="privacy-banner-actions">
+              <label class="toggle-chip" title="When ON, saving a check-in stores it locally in IndexedDB on this device">
+                <input type="checkbox" id="keepPhotosToggle" checked />
+                <span>Keep photos when saving</span>
+              </label>
+              <span class="badge badge-green" id="ramCounterBadge">0 saved • 0 photos</span>
+              <button class="btn-danger-sm" id="wipePhotosBtn">Wipe Session</button>
+            </div>
+          </div>
+
+          <!-- Day-Span Progress Delta Strip -->
+          <div class="card day-span-strip hidden" id="daySpanStrip">
+            <div class="day-span-item">
+              <span class="mini-label">Progress Span</span>
+              <strong id="spanDaysVal" class="accent-text">Day 1 → Day 1</strong>
+            </div>
+            <div class="day-span-item">
+              <span class="mini-label">Days Elapsed</span>
+              <strong id="spanElapsedVal">0 days</strong>
+            </div>
+            <div class="day-span-item">
+              <span class="mini-label">Weight Change</span>
+              <strong id="spanWeightVal">—</strong>
+            </div>
+            <div class="day-span-item">
+              <span class="mini-label">Waist Change</span>
+              <strong id="spanWaistVal">—</strong>
+            </div>
+          </div>
+
+          <div class="physique-layout">
+            <!-- Upload / Slot Controls -->
+            <div class="card">
+              <div class="card-head-inline">
+                <div>
+                  <div class="eyebrow">DAY-BY-DAY CHECK-IN</div>
+                  <h3>Compare Baseline vs Current</h3>
+                </div>
+                <div class="segmented" id="poseSlotSelector">
+                  <button class="seg-btn active" data-pose="Front">Front</button>
+                  <button class="seg-btn" data-pose="Side">Side</button>
+                  <button class="seg-btn" data-pose="Back">Back</button>
+                </div>
+              </div>
+
+              <div class="upload-dual-grid">
+                <label class="dropzone" id="dropzoneA">
+                  <input type="file" id="fileInputA" accept="image/*" hidden />
+                  <div class="dropzone-inner" id="dropInnerA">
+                    <div class="drop-icon">↑</div>
+                    <div class="drop-title">Photo A — Baseline</div>
+                    <div class="drop-sub">Drop image or load from timeline</div>
+                  </div>
+                  <img id="thumbA" class="drop-thumb hidden" alt="Baseline physique preview" />
+                  <span class="slot-meta-tag hidden" id="slotMetaA"></span>
+                </label>
+
+                <label class="dropzone" id="dropzoneB">
+                  <input type="file" id="fileInputB" accept="image/*" hidden />
+                  <div class="dropzone-inner" id="dropInnerB">
+                    <div class="drop-icon">↑</div>
+                    <div class="drop-title">Photo B — Current</div>
+                    <div class="drop-sub">Drop today's check-in photo</div>
+                  </div>
+                  <img id="thumbB" class="drop-thumb hidden" alt="Current physique preview" />
+                  <span class="slot-meta-tag hidden" id="slotMetaB"></span>
+                </label>
+              </div>
+
+              <!-- Comparison Controls -->
+              <div class="compare-toolbar">
+                <div class="segmented" id="compareModeSelector">
+                  <button class="seg-btn active" data-mode="side">Side-by-Side</button>
+                  <button class="seg-btn" data-mode="slider">Before / After Slider</button>
+                </div>
+
+                <label class="toggle-chip">
+                  <input type="checkbox" id="gridOverlayToggle" />
+                  <span>Symmetry Grid</span>
+                </label>
+                <label class="toggle-chip">
+                  <input type="checkbox" id="mirrorToggle" />
+                  <span>Mirror B</span>
+                </label>
+              </div>
+
+              <!-- Comparison Stage -->
+              <div class="compare-stage" id="compareStage">
+                <div class="compare-empty" id="compareEmpty">
+                  <p>Upload Photo A &amp; Photo B to compare side-by-side or with the split slider, or pick saved check-ins from your Progress Timeline below.</p>
+                </div>
+
+                <!-- Side-by-Side View -->
+                <div class="side-view hidden" id="sideView">
+                  <div class="photo-frame">
+                    <span class="frame-tag" id="stageTagA">A • BASELINE</span>
+                    <img id="stageImgA" alt="Photo A comparison" />
+                    <div class="symmetry-grid hidden"></div>
+                  </div>
+                  <div class="photo-frame">
+                    <span class="frame-tag frame-tag-lime" id="stageTagB">B • CURRENT</span>
+                    <img id="stageImgB" alt="Photo B comparison" />
+                    <div class="symmetry-grid hidden"></div>
+                  </div>
+                </div>
+
+                <!-- Slider View -->
+                <div class="slider-view hidden" id="sliderView">
+                  <div class="slider-wrap" id="sliderWrap">
+                    <img id="sliderImgBase" class="slider-img" alt="Current photo" />
+                    <div class="slider-overlay" id="sliderOverlay">
+                      <img id="sliderImgTop" class="slider-img" alt="Baseline photo" />
+                    </div>
+                    <div class="slider-handle" id="sliderHandle" role="slider" aria-label="Comparison slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
+                      <div class="slider-knob">⇄</div>
+                    </div>
+                    <span class="frame-tag slider-tag-left" id="sliderTagA">A • BASELINE</span>
+                    <span class="frame-tag frame-tag-lime slider-tag-right" id="sliderTagB">B • CURRENT</span>
+                    <div class="symmetry-grid hidden" id="sliderGrid"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Analysis & Save Check-In Panel -->
+            <div class="card analysis-panel">
+              <div class="eyebrow">PROGRESS &amp; ANALYSIS</div>
+              <h3>Save Check-In (Photo B)</h3>
+              <p class="subtext">Save your day progress locally — with or without storing the photo itself.</p>
+
+              <div class="auto-metrics" id="autoPhotoMetrics">
+                <div class="metric-row">
+                  <span>Lighting Consistency</span>
+                  <strong id="metricLighting">Waiting for photo</strong>
+                </div>
+                <div class="metric-row">
+                  <span>Aspect &amp; Framing</span>
+                  <strong id="metricFraming">Waiting for photo</strong>
+                </div>
+                <div class="metric-row">
+                  <span>Brightness Delta (A vs B)</span>
+                  <strong id="metricDelta">—</strong>
+                </div>
+                <div class="metric-row">
+                  <span>Active Mode</span>
+                  <strong class="accent-text" id="metricStorageMode">Keep Locally (IndexedDB)</strong>
+                </div>
+              </div>
+
+              <div class="divider"></div>
+
+              <div class="checkin-fields-grid">
+                <div>
+                  <label class="field-label" for="checkinDate">Check-In Date</label>
+                  <input type="date" id="checkinDate" class="text-input" />
+                </div>
+                <div>
+                  <label class="field-label" for="checkinLabel">Label (optional)</label>
+                  <input type="text" id="checkinLabel" class="text-input" placeholder="e.g., Week 4 Cut" maxlength="32" />
+                </div>
+                <div>
+                  <label class="field-label" for="checkinWeight">Weight (optional)</label>
+                  <input type="number" step="0.1" id="checkinWeight" class="text-input" placeholder="e.g., 72.5 kg" />
+                </div>
+                <div>
+                  <label class="field-label" for="checkinWaist">Waist (optional)</label>
+                  <input type="number" step="0.1" id="checkinWaist" class="text-input" placeholder="e.g., 81 cm" />
+                </div>
+              </div>
+
+              <h4 style="margin-top:14px;">Self-Assessment Checklist</h4>
+              <div class="checklist" id="physiqueChecklist">
+                <label class="check-item"><input type="checkbox" data-note="Shoulders appear fuller / wider" /><span>Shoulders appear fuller / wider</span></label>
+                <label class="check-item"><input type="checkbox" data-note="Waistline looks tighter / leaner" /><span>Waistline looks tighter / leaner</span></label>
+                <label class="check-item"><input type="checkbox" data-note="Improved upper-chest / back detail" /><span>Improved upper-chest / back detail</span></label>
+                <label class="check-item"><input type="checkbox" data-note="Better posture &amp; scapular alignment" /><span>Better posture &amp; scapular alignment</span></label>
+                <label class="check-item"><input type="checkbox" data-note="Arms / forearms show sharper separation" /><span>Arms / forearms show sharper separation</span></label>
+                <label class="check-item"><input type="checkbox" data-note="Core / abs visibility improved" /><span>Core / abs visibility improved</span></label>
+              </div>
+
+              <label class="field-label" for="ephemeralNotes">Progress Notes</label>
+              <textarea id="ephemeralNotes" class="textarea" rows="3" placeholder="Energy, pump, lighting, what changed since last check-in..."></textarea>
+
+              <div class="panel-actions">
+                <button class="btn-primary" id="saveCheckinBtn">Save Check-In (+Streak)</button>
+                <button class="btn-secondary" id="copyPhysiqueSummaryBtn">Copy Text</button>
+                <button class="btn-ghost" id="clearChecklistBtn">Reset</button>
+              </div>
+
+              <div class="tip-box">
+                <strong>Tip:</strong> Want data only without saving the pic? Turn off <em>Keep photos when saving</em> above — or delete any photo later from the timeline while keeping its day count, weight, and notes.
+              </div>
+            </div>
+          </div>
+
+          <!-- Saved Progress Timeline -->
+          <div class="card timeline-section">
+            <div class="card-head-inline">
+              <div>
+                <div class="eyebrow">ON-DEVICE HISTORY</div>
+                <h3>Saved Progress Timeline</h3>
+                <p class="subtext" id="timelineSummary">No saved check-ins yet. Save Photo B above to start tracking Day 1 → Day 30 → Day 90.</p>
+              </div>
+              <div class="timeline-controls">
+                <div class="segmented" id="timelinePoseFilter">
+                  <button class="seg-btn active" data-filter="All">All</button>
+                  <button class="seg-btn" data-filter="Front">Front</button>
+                  <button class="seg-btn" data-filter="Side">Side</button>
+                  <button class="seg-btn" data-filter="Back">Back</button>
+                </div>
+                <button class="btn-danger-sm" id="deleteAllCheckinsBtn">Delete All</button>
+              </div>
+            </div>
+
+            <div class="timeline-grid" id="timelineGrid">
+              <div class="empty-inline">Your saved day-by-day check-ins will appear here.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== SMART ROUTINE ===================== -->
+        <section class="view" id="view-routine">
+          <div class="card filter-panel">
+            <div class="filter-row">
+              <div class="filter-group">
+                <label class="field-label">Your Routine / Split</label>
+                <div class="chip-grid" id="routineSplitChips"></div>
+              </div>
+              <div class="filter-group">
+                <label class="field-label">Day Focus</label>
+                <div class="chip-grid" id="routineDayChips"></div>
+              </div>
+            </div>
+
+            <div class="filter-row filter-row-bottom">
+              <div class="filter-group">
+                <label class="field-label">Experience &amp; Goal</label>
+                <div class="inline-selects">
+                  <select id="goalSelect" class="select">
+                    <option value="hypertrophy">Hypertrophy (Muscle)</option>
+                    <option value="strength">Strength</option>
+                    <option value="endurance">Endurance / Conditioning</option>
+                    <option value="calisthenics">Skill &amp; Control</option>
+                  </select>
+                  <select id="levelSelect" class="select">
+                    <option value="beginner">Beginner</option>
+                    <option value="intermediate" selected>Intermediate</option>
+                    <option value="advanced">Advanced</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="filter-group flex-2">
+                <label class="field-label">Equipment You Have <span class="muted">(click to toggle)</span></label>
+                <div class="chip-grid" id="equipmentChips"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="routine-header-bar">
+            <div>
+              <h2 id="routinePlanTitle">Push Day</h2>
+              <p class="subtext" id="routinePlanMeta">Matched strictly to your available equipment.</p>
+            </div>
+            <div class="routine-header-actions">
+              <button class="btn-secondary" id="regenerateRoutineBtn">Shuffle Variations</button>
+              <button class="btn-primary" id="completeWorkoutBtn">Complete Workout (+Streak)</button>
+            </div>
+          </div>
+
+          <div class="exercise-list" id="exerciseList"></div>
+        </section>
+
+        <!-- ===================== CALISTHENICS SKILLS ===================== -->
+        <section class="view" id="view-skills">
+          <div class="skills-topbar">
+            <div>
+              <h2>Calisthenics Skill Academy</h2>
+              <p class="subtext">Step-by-step progressions, form cues, and drills from beginner foundations to mastery.</p>
+            </div>
+            <div class="segmented" id="skillFilterBar">
+              <button class="seg-btn active" data-filter="all">All Skills</button>
+              <button class="seg-btn" data-filter="Push">Push</button>
+              <button class="seg-btn" data-filter="Pull">Pull</button>
+              <button class="seg-btn" data-filter="Core">Core</button>
+              <button class="seg-btn" data-filter="Legs">Legs</button>
+            </div>
+          </div>
+
+          <div class="skills-grid" id="skillsGrid"></div>
+        </section>
+
+        <!-- ===================== FATIGUE COUNTER ===================== -->
+        <section class="view" id="view-fatigue">
+          <div class="fatigue-layout">
+            <!-- Left: Active Counter -->
+            <div class="card counter-card">
+              <div class="card-head-inline">
+                <div>
+                  <div class="eyebrow">HIGH-OUTPUT / TO FAILURE</div>
+                  <h3>Fatigue Workout Counter</h3>
+                </div>
+                <button class="btn-ghost-sm" id="addCustomExerciseBtn">+ Custom</button>
+              </div>
+
+              <!-- Exercise Selector Pills -->
+              <div class="chip-grid fatigue-ex-chips" id="fatigueExerciseChips"></div>
+
+              <!-- Big Live Counter -->
+              <div class="counter-stage">
+                <div class="counter-ex-name" id="activeFatigueName">Push-Ups</div>
+                <div class="counter-number" id="counterValue">0</div>
+                <div class="counter-sub" id="counterSetHint">Set 1 • Target: push close to clean failure</div>
+
+                <div class="counter-controls">
+                  <button class="tap-btn tap-minus" data-delta="-1" aria-label="Subtract 1 rep">-1</button>
+                  <button class="tap-btn tap-plus-main" data-delta="1" aria-label="Add 1 rep">+1</button>
+                  <button class="tap-btn tap-plus" data-delta="5" aria-label="Add 5 reps">+5</button>
+                  <button class="tap-btn tap-plus" data-delta="10" aria-label="Add 10 reps">+10</button>
+                </div>
+
+                <!-- Fatigue / RPE Selector -->
+                <div class="rpe-wrap">
+                  <div class="rpe-head">
+                    <span>Fatigue Level (RPE)</span>
+                    <strong id="rpeLabel">8 — Hard (2 reps left)</strong>
+                  </div>
+                  <div class="rpe-buttons" id="rpeButtons">
+                    <button class="rpe-btn" data-rpe="4">Easy</button>
+                    <button class="rpe-btn" data-rpe="6">Moderate</button>
+                    <button class="rpe-btn active" data-rpe="8">Hard</button>
+                    <button class="rpe-btn" data-rpe="9">Near Fail</button>
+                    <button class="rpe-btn" data-rpe="10">Failure</button>
+                  </div>
+                  <div class="fatigue-meter">
+                    <div class="fatigue-meter-fill" id="fatigueMeterFill" style="width: 80%;"></div>
+                  </div>
+                </div>
+
+                <div class="counter-actions">
+                  <button class="btn-secondary" id="resetCounterBtn">Reset</button>
+                  <button class="btn-primary btn-lg" id="logSetBtn">Log Set &amp; Start Rest</button>
+                </div>
+                <div class="kbd-hint">Shortcuts: <kbd>Space</kbd> +1 rep • <kbd>Enter</kbd> log set • <kbd>Z</kbd> undo • <kbd>R</kbd> reset timer</div>
+              </div>
+            </div>
+
+            <!-- Right: Rest Timer & Fatigue Analytics -->
+            <div class="fatigue-side">
+              <div class="card timer-card">
+                <div class="card-head-inline">
+                  <div>
+                    <div class="eyebrow">RECOVERY</div>
+                    <h3>Rest Timer</h3>
+                  </div>
+                  <div class="timer-display" id="timerDisplay">01:30</div>
+                </div>
+                <div class="timer-presets" id="timerPresets">
+                  <button class="seg-btn" data-sec="30">30s</button>
+                  <button class="seg-btn" data-sec="60">60s</button>
+                  <button class="seg-btn active" data-sec="90">90s</button>
+                  <button class="seg-btn" data-sec="120">120s</button>
+                  <button class="seg-btn" data-sec="180">180s</button>
+                </div>
+                <div class="timer-progress-bar">
+                  <div class="timer-progress-fill" id="timerProgressFill" style="width: 100%;"></div>
+                </div>
+                <div class="timer-actions">
+                  <button class="btn-primary" id="timerStartPauseBtn">Start</button>
+                  <button class="btn-secondary" id="timerResetBtn">Reset</button>
+                </div>
+              </div>
+
+              <div class="card dropoff-card">
+                <div class="card-head-inline">
+                  <div>
+                    <div class="eyebrow">FATIGUE DROP-OFF</div>
+                    <h3 id="dropoffTitle">Push-Ups Today</h3>
+                  </div>
+                  <span class="badge badge-subtle" id="dropoffRateBadge">0% drop-off</span>
+                </div>
+                <div class="dropoff-bars" id="dropoffBars">
+                  <div class="empty-inline">Log sets to visualize your fatigue curve across sets.</div>
+                </div>
+                <div class="mini-stats-row">
+                  <div><span class="mini-label">Total Volume</span><strong id="exTotalReps">0 reps</strong></div>
+                  <div><span class="mini-label">Best Set</span><strong id="exBestSet">0</strong></div>
+                  <div><span class="mini-label">Sets Today</span><strong id="exSetCount">0</strong></div>
+                </div>
+              </div>
+
+              <div class="card log-card">
+                <div class="card-head-inline">
+                  <h3>Today's Fatigue Log</h3>
+                  <button class="btn-ghost-sm" id="clearTodaySetsBtn">Clear Today</button>
+                </div>
+                <div class="set-log-list" id="setLogList">
+                  <div class="empty-inline">No sets logged yet today.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Nav -->
+    <nav class="bottom-nav" aria-label="Mobile navigation">
+      <button class="bnav-item active" data-view="dashboard">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect></svg>
+        <span>Home</span>
+      </button>
+      <button class="bnav-item" data-view="physique">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+        <span>Physique</span>
+      </button>
+      <button class="bnav-item" data-view="routine">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+        <span>Routine</span>
+      </button>
+      <button class="bnav-item" data-view="skills">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+        <span>Skills</span>
+      </button>
+      <button class="bnav-item" data-view="fatigue">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+        <span>Counter</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Skill Detail Modal -->
+  <div class="modal-backdrop hidden" id="skillModal" role="dialog" aria-modal="true" aria-labelledby="skillModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow" id="skillModalCategory">SKILL PROGRESSION</div>
+          <h2 id="skillModalTitle">Skill Name</h2>
+        </div>
+        <button class="icon-close-btn" id="closeSkillModalBtn" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body" id="skillModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Privacy & Storage Inspector Modal -->
+  <div class="modal-backdrop hidden" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow">DATA TRANSPARENCY</div>
+          <h2 id="privacyModalTitle">Storage Inspector</h2>
+        </div>
+        <button class="icon-close-btn" id="closePrivacyModalBtn" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="inspector-box">
+          <div class="inspector-row"><span>Saved Check-Ins (IndexedDB)</span><strong id="inspectorCheckinCount">0 entries</strong></div>
+          <div class="inspector-row"><span>Saved Physique Photos (On-Device)</span><strong id="inspectorPhotoCount">0 photos</strong></div>
+          <div class="inspector-row"><span>Server / Cloud Uploads</span><strong class="accent-text">0 (100% Offline)</strong></div>
+          <div class="inspector-row"><span>Workout / Streak Data (localStorage)</span><strong id="inspectorLocalBytes">0 bytes</strong></div>
+        </div>
+        <p class="subtext" style="margin-top:12px;">
+          Everything lives strictly on your own device. You can delete saved photos while keeping your day-by-day numbers &amp; notes, wipe all check-ins, or reset workout/streak data anytime.
+        </p>
+        <div class="panel-actions" style="margin-top:16px;">
+          <button class="btn-secondary" id="inspectorDeletePhotosOnlyBtn">Delete Photos Only</button>
+          <button class="btn-danger-sm" id="inspectorDeleteCheckinsBtn">Delete All Check-Ins</button>
+          <button class="btn-danger-sm" id="resetAllWorkoutDataBtn">Reset Workouts</button>
+          <button class="btn-ghost" id="closePrivacyOkBtn">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Fatigue Exercise Modal -->
+  <div class="modal-backdrop hidden" id="customExModal" role="dialog" aria-modal="true" aria-labelledby="customExTitle">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-head">
+        <h2 id="customExTitle">Add Fatigue Exercise</h2>
+        <button class="icon-close-btn" id="closeCustomExBtn" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <label class="field-label" for="customExInput">Exercise Name</label>
+        <input id="customExInput" class="text-input" type="text" placeholder="e.g., Archer Push-Ups, Burpees..." maxlength="32" />
+        <div class="panel-actions" style="margin-top:14px;">
+          <button class="btn-primary" id="saveCustomExBtn">Add Exercise</button>
+          <button class="btn-secondary" id="cancelCustomExBtn">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

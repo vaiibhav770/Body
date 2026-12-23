@@ -1,0 +1,19 @@
+{
+  "name": "upgrated — Physique, Calisthenics & Fatigue Tracker",
+  "short_name": "upgrated",
+  "description": "On-device physique check-ins, equipment-aware workouts, calisthenics skill progressions, streaks, and fatigue rep counter.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#090b0f",
+  "theme_color": "#090b0f",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
