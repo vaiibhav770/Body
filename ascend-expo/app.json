@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "Ascend",
+    "slug": "ascend",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#090B0F",
+    "splash": {
+      "backgroundColor": "#090B0F"
+    },
+    "android": {
+      "package": "com.ascend.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#090B0F"
+      }
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.ascend.app"
+    }
+  }
+}
