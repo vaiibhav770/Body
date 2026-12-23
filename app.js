@@ -1689,20 +1689,37 @@
     return 0;
   }
 
-  async function checkForAppUpdate() {
-    try {
-      const localVersion = (window.UpgratedNative && typeof window.UpgratedNative.getAppVersion === 'function')
-        ? window.UpgratedNative.getAppVersion()
-        : APP_VERSION;
+  function getLocalAppVersion() {
+    return (window.UpgratedNative && typeof window.UpgratedNative.getAppVersion === 'function')
+      ? window.UpgratedNative.getAppVersion()
+      : APP_VERSION;
+  }
 
+  function renderAppVersion() {
+    const v = getLocalAppVersion();
+    const sideEl = document.getElementById('sidebarVersion');
+    if (sideEl) sideEl.textContent = `upgrated v${v}`;
+    const inspEl = document.getElementById('inspectorAppVersion');
+    if (inspEl) inspEl.textContent = `v${v}`;
+  }
+
+  async function checkForAppUpdate(manual = false) {
+    try {
+      const localVersion = getLocalAppVersion();
       const res = await fetch(GITHUB_RELEASES_API, {
         headers: { Accept: 'application/vnd.github+json' },
         cache: 'no-store'
       });
-      if (!res.ok) return;
+      if (!res.ok) {
+        if (manual) showToast(`You're on the latest version (v${localVersion}).`);
+        return;
+      }
       const release = await res.json();
       const latestTag = release.tag_name;
-      if (!latestTag || compareVersions(latestTag, localVersion) <= 0) return;
+      if (!latestTag || compareVersions(latestTag, localVersion) <= 0) {
+        if (manual) showToast(`You're on the latest version (v${localVersion}).`);
+        return;
+      }
 
       const apkAsset = (release.assets || []).find((a) => a.name && a.name.toLowerCase().endsWith('.apk'));
       const downloadUrl = apkAsset?.browser_download_url || release.html_url;
@@ -1712,8 +1729,9 @@
       document.getElementById('updateBannerMsg').textContent = `Update available: ${latestTag} (you have v${localVersion})`;
       document.getElementById('updateDownloadBtn').href = downloadUrl;
       banner.classList.remove('hidden');
+      if (manual) showToast(`New update found: ${latestTag}!`);
     } catch {
-      // Silent when offline or no releases published yet
+      if (manual) showToast('Could not check updates (offline).');
     }
   }
 
@@ -1736,6 +1754,12 @@
     updateStorageInspectorBadge();
     refreshSavedCheckins();
     syncNativeWidget();
+    renderAppVersion();
+
+    const checkBtn = document.getElementById('checkUpdatesBtn');
+    if (checkBtn) {
+      checkBtn.addEventListener('click', () => checkForAppUpdate(true));
+    }
 
     const dismissBtn = document.getElementById('updateDismissBtn');
     if (dismissBtn) {
@@ -1743,7 +1767,7 @@
         document.getElementById('updateBanner').classList.add('hidden');
       });
     }
-    checkForAppUpdate();
+    checkForAppUpdate(false);
 
     // Register offline Service Worker for PWA install support
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {

@@ -82,6 +82,7 @@
           </div>
           <p>100% on-device. Choose to keep check-ins locally or wipe pics anytime.</p>
           <button class="btn-ghost-sm" id="openPrivacyBtn">Storage Inspector</button>
+          <div class="sidebar-version" id="sidebarVersion">upgrated v1.0.0</div>
         </div>
       </div>
     </aside>
@@ -720,6 +721,7 @@
       </div>
       <div class="modal-body">
         <div class="inspector-box">
+          <div class="inspector-row"><span>App Version</span><strong id="inspectorAppVersion">v1.0.0</strong></div>
           <div class="inspector-row"><span>Saved Check-Ins (IndexedDB)</span><strong id="inspectorCheckinCount">0 entries</strong></div>
           <div class="inspector-row"><span>Saved Physique Photos (On-Device)</span><strong id="inspectorPhotoCount">0 photos</strong></div>
           <div class="inspector-row"><span>Server / Cloud Uploads</span><strong class="accent-text">0 (100% Offline)</strong></div>
@@ -729,6 +731,7 @@
           Everything lives strictly on your own device. You can delete saved photos while keeping your day-by-day numbers &amp; notes, wipe all check-ins, or reset workout/streak data anytime.
         </p>
         <div class="panel-actions" style="margin-top:16px;">
+          <button class="btn-secondary" id="checkUpdatesBtn">Check for Updates</button>
           <button class="btn-secondary" id="inspectorDeletePhotosOnlyBtn">Delete Photos Only</button>
           <button class="btn-danger-sm" id="inspectorDeleteCheckinsBtn">Delete All Check-Ins</button>
           <button class="btn-danger-sm" id="resetAllWorkoutDataBtn">Reset Workouts</button>
