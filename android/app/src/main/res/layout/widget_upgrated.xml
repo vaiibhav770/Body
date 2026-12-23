@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widgetRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_bg"
+    android:orientation="vertical"
+    android:padding="14dp"
+    android:gravity="center_vertical">
+
+    <!-- Top minimal Nothing-style header row -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="UPGRATED"
+            android:textColor="#98A2B3"
+            android:textSize="10sp"
+            android:fontFamily="monospace"
+            android:letterSpacing="0.18"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/widgetStatusDot"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="○ LOG"
+            android:textColor="#98A2B3"
+            android:textSize="10sp"
+            android:fontFamily="monospace"
+            android:letterSpacing="0.1"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Main metrics row -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:orientation="horizontal"
+        android:baselineAligned="true">
+
+        <!-- Streak Column -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/widgetStreakValue"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0"
+                android:textColor="#FFFFFF"
+                android:textSize="34sp"
+                android:fontFamily="monospace"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="DAY STREAK"
+                android:textColor="#667085"
+                android:textSize="9sp"
+                android:fontFamily="monospace"
+                android:letterSpacing="0.14" />
+        </LinearLayout>
+
+        <!-- Hairline divider -->
+        <LinearLayout
+            android:layout_width="1dp"
+            android:layout_height="38dp"
+            android:layout_marginHorizontal="10dp"
+            android:layout_gravity="center_vertical"
+            android:background="#262C36" />
+
+        <!-- Fatigue Reps Today Column -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/widgetRepsValue"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0"
+                android:textColor="#B6FF2E"
+                android:textSize="34sp"
+                android:fontFamily="monospace"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="REPS TODAY"
+                android:textColor="#667085"
+                android:textSize="9sp"
+                android:fontFamily="monospace"
+                android:letterSpacing="0.14" />
+        </LinearLayout>
+    </LinearLayout>
+
+</LinearLayout>

@@ -110,6 +110,18 @@
 
       <!-- Scrollable Content Area -->
       <main class="content">
+        <!-- In-App Update Banner (shown automatically when a newer GitHub Release exists) -->
+        <div class="update-banner hidden" id="updateBanner" role="status">
+          <div class="update-banner-text">
+            <span class="badge badge-lime">UPDATE</span>
+            <span id="updateBannerMsg">A newer version of upgrated is available.</span>
+          </div>
+          <div class="update-banner-actions">
+            <a class="btn-primary" id="updateDownloadBtn" href="#" target="_blank" rel="noopener">Download</a>
+            <button class="btn-ghost-sm" id="updateDismissBtn">Later</button>
+          </div>
+        </div>
+
         <!-- ===================== OVERVIEW ===================== -->
         <section class="view active" id="view-dashboard">
           <div class="hero-grid">

@@ -333,6 +333,8 @@
       msgEl.textContent = 'Log a workout, skill practice, or fatigue set to ignite your streak.';
     }
 
+    syncNativeWidget();
+
     // Weekly strip (last 7 days ending today)
     const dayLabels = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
     const weekStrip = document.getElementById('weekStrip');
@@ -1660,6 +1662,61 @@
     });
   }
 
+  // ===================== NATIVE WIDGET BRIDGE & AUTO UPDATE CHECK =====================
+  const APP_VERSION = '1.0.0';
+  const GITHUB_RELEASES_API = 'https://api.github.com/repos/vaiibhav770/Body/releases/latest';
+
+  function syncNativeWidget() {
+    if (!window.UpgratedNative || typeof window.UpgratedNative.updateWidget !== 'function') return;
+    try {
+      const { current } = computeStreaks();
+      const todaySets = state.fatigueSets[todayKey()] || [];
+      const repsToday = todaySets.reduce((sum, s) => sum + s.reps, 0);
+      const todayLogged = (state.activity[todayKey()] || 0) > 0;
+      window.UpgratedNative.updateWidget(current, repsToday, todayLogged);
+    } catch {
+      // Ignore bridge errors gracefully
+    }
+  }
+
+  function compareVersions(a, b) {
+    const pa = String(a).replace(/^v/i, '').split('.').map((n) => parseInt(n, 10) || 0);
+    const pb = String(b).replace(/^v/i, '').split('.').map((n) => parseInt(n, 10) || 0);
+    for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+      const diff = (pa[i] || 0) - (pb[i] || 0);
+      if (diff !== 0) return diff;
+    }
+    return 0;
+  }
+
+  async function checkForAppUpdate() {
+    try {
+      const localVersion = (window.UpgratedNative && typeof window.UpgratedNative.getAppVersion === 'function')
+        ? window.UpgratedNative.getAppVersion()
+        : APP_VERSION;
+
+      const res = await fetch(GITHUB_RELEASES_API, {
+        headers: { Accept: 'application/vnd.github+json' },
+        cache: 'no-store'
+      });
+      if (!res.ok) return;
+      const release = await res.json();
+      const latestTag = release.tag_name;
+      if (!latestTag || compareVersions(latestTag, localVersion) <= 0) return;
+
+      const apkAsset = (release.assets || []).find((a) => a.name && a.name.toLowerCase().endsWith('.apk'));
+      const downloadUrl = apkAsset?.browser_download_url || release.html_url;
+      const banner = document.getElementById('updateBanner');
+      if (!banner) return;
+
+      document.getElementById('updateBannerMsg').textContent = `Update available: ${latestTag} (you have v${localVersion})`;
+      document.getElementById('updateDownloadBtn').href = downloadUrl;
+      banner.classList.remove('hidden');
+    } catch {
+      // Silent when offline or no releases published yet
+    }
+  }
+
   // ===================== BOOT =====================
   function init() {
     bindNavigation();
@@ -1678,6 +1735,15 @@
     renderTimer();
     updateStorageInspectorBadge();
     refreshSavedCheckins();
+    syncNativeWidget();
+
+    const dismissBtn = document.getElementById('updateDismissBtn');
+    if (dismissBtn) {
+      dismissBtn.addEventListener('click', () => {
+        document.getElementById('updateBanner').classList.add('hidden');
+      });
+    }
+    checkForAppUpdate();
 
     // Register offline Service Worker for PWA install support
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
