@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ascend-app-v4';
+const CACHE_NAME = 'ascend-app-v5';
 const ASSETS = [
   './',
   './index.html',

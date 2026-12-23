@@ -10,7 +10,11 @@ window.FORGE_DATA = {
     { id: 'bands', label: 'Resistance Bands' },
     { id: 'rings', label: 'Gymnastics Rings' },
     { id: 'bench', label: 'Bench' },
-    { id: 'kettlebell', label: 'Kettlebell' }
+    { id: 'kettlebell', label: 'Kettlebell' },
+    { id: 'jump_rope', label: 'Jump Rope' },
+    { id: 'treadmill', label: 'Treadmill' },
+    { id: 'cycle', label: 'Cycle / Bike' },
+    { id: 'rowing', label: 'Rowing Machine' }
   ],
 
   routines: [
@@ -18,7 +22,8 @@ window.FORGE_DATA = {
     { id: 'upper_lower', name: 'Upper / Lower', days: ['Upper', 'Lower'] },
     { id: 'full_body', name: 'Full Body', days: ['Full Body'] },
     { id: 'calisthenics', name: 'Calisthenics Focus', days: ['Push Skill', 'Pull Skill', 'Core & Legs'] },
-    { id: 'home_burner', name: 'Home Fatigue Burner', days: ['Conditioning'] }
+    { id: 'home_burner', name: 'Home Fatigue Burner', days: ['Conditioning'] },
+    { id: 'cardio', name: 'Cardio & Fat Loss', days: ['Fat Loss HIIT', 'Zone 2 / LISS'] }
   ],
 
   // Each exercise requires ALL items listed in `requires` (empty = bodyweight only).
@@ -471,8 +476,229 @@ window.FORGE_DATA = {
       goals: ['endurance'],
       cue: 'Chest touches floor cleanly, snap feet outside hands, finish with a brisk vertical jump.',
       fatigueName: 'Burpees'
+    },
+
+    // ===== CARDIO =====
+    {
+      id: 'mountain_climbers',
+      name: 'Mountain Climbers',
+      category: 'Cardio',
+      muscles: ['Core', 'Shoulders', 'Cardio'],
+      requires: [],
+      levels: ['beginner', 'intermediate', 'advanced'],
+      goals: ['endurance', 'hypertrophy'],
+      cue: 'Hands stacked under shoulders, hips low and flat. Drive knees rapidly toward chest with steady breathing.',
+      fatigueName: 'Mountain Climbers'
+    },
+    {
+      id: 'high_knees',
+      name: 'High Knees',
+      category: 'Cardio',
+      muscles: ['Quads', 'Hip Flexors', 'Cardio'],
+      requires: [],
+      levels: ['beginner', 'intermediate', 'advanced'],
+      goals: ['endurance'],
+      cue: 'Pump arms aggressively and snap knees to hip height on the balls of your feet.',
+      fatigueName: 'High Knees'
+    },
+    {
+      id: 'jumping_jacks',
+      name: 'Jumping Jacks',
+      category: 'Cardio',
+      muscles: ['Full Body', 'Calves', 'Cardio'],
+      requires: [],
+      levels: ['beginner', 'intermediate'],
+      goals: ['endurance'],
+      cue: 'Light rhythm on midfoot, soft knees, full arm reach overhead each rep.',
+      fatigueName: 'Jumping Jacks'
+    },
+    {
+      id: 'shadowboxing',
+      name: 'Shadowboxing Rounds',
+      category: 'Cardio',
+      muscles: ['Shoulders', 'Core', 'Conditioning'],
+      requires: [],
+      levels: ['beginner', 'intermediate', 'advanced'],
+      goals: ['endurance', 'calisthenics'],
+      cue: 'Stay bouncing on toes, rotate hips through punches, keep hands returning to guard.'
+    },
+    {
+      id: 'stair_sprints',
+      name: 'Stair / Hill Sprints',
+      category: 'Cardio',
+      muscles: ['Glutes', 'Quads', 'Calves', 'Cardio'],
+      requires: [],
+      levels: ['intermediate', 'advanced'],
+      goals: ['endurance', 'strength'],
+      cue: 'Drive knees high for 15–25s hard effort, walk back down slowly to recover.'
+    },
+    {
+      id: 'brisk_walk',
+      name: 'Brisk Outdoor Walk (Zone 2)',
+      category: 'Cardio',
+      muscles: ['Legs', 'Cardio', 'Fat Loss'],
+      requires: [],
+      levels: ['beginner', 'intermediate', 'advanced'],
+      goals: ['endurance'],
+      cue: 'Conversational pace where you can speak short sentences (~60–70% max HR) for 30–45 min.'
+    },
+    {
+      id: 'jump_rope',
+      name: 'Jump Rope Intervals',
+      category: 'Cardio',
+      muscles: ['Calves', 'Forearms', 'Cardio'],
+      requires: ['jump_rope'],
+      levels: ['beginner', 'intermediate', 'advanced'],
+      goals: ['endurance', 'calisthenics'],
+      cue: 'Small jumps just high enough to clear the rope; spin from wrists, not elbows.'
+    },
+    {
+      id: 'treadmill_incline',
+      name: 'Incline Treadmill Walk',
+      category: 'Cardio',
+      muscles: ['Glutes', 'Calves', 'Fat Loss'],
+      requires: ['treadmill'],
+      levels: ['beginner', 'intermediate', 'advanced'],
+      goals: ['endurance'],
+      cue: '8–12% incline at 4.5–5.5 km/h. Don’t hold the rails — let glutes & calves work.'
+    },
+    {
+      id: 'bike_intervals',
+      name: 'Cycle / Bike Intervals',
+      category: 'Cardio',
+      muscles: ['Quads', 'Glutes', 'Cardio'],
+      requires: ['cycle'],
+      levels: ['beginner', 'intermediate', 'advanced'],
+      goals: ['endurance'],
+      cue: 'Alternate 30s hard resistance push with 60s smooth spinning recovery.'
+    },
+    {
+      id: 'rowing_intervals',
+      name: 'Rowing Machine Intervals',
+      category: 'Cardio',
+      muscles: ['Back', 'Legs', 'Cardio'],
+      requires: ['rowing'],
+      levels: ['intermediate', 'advanced'],
+      goals: ['endurance', 'strength'],
+      cue: 'Order of power: legs drive first, slight hip lean, then pull handle to lower ribs.'
     }
   ],
+
+  // Interactive Body Map muscle catalog (matches Front & Back SVG muscle ids)
+  muscleGroups: {
+    chest: {
+      name: 'Chest (Pectorals)',
+      side: 'Front',
+      role: 'Horizontal pushing, shoulder flexion, and arm adduction across the torso.',
+      tip: 'Pause briefly at the bottom stretch on push-ups, dips, and presses for fuller pec growth.',
+      exerciseIds: ['pushups', 'diamond_pushups', 'decline_pushups', 'parallel_bar_dips', 'ring_dips', 'db_bench_press', 'db_incline_press', 'bb_bench_press', 'band_chest_fly']
+    },
+    front_delts: {
+      name: 'Front & Side Delts',
+      side: 'Front',
+      role: 'Raises arms overhead and sideways, giving shoulders their crisp 3D width.',
+      tip: 'Lean forward on pike push-ups and keep ribs braced on overhead presses.',
+      exerciseIds: ['pike_pushups', 'pseudo_planche_pushups', 'db_overhead_press', 'db_lateral_raise', 'bb_overhead_press', 'kb_clean_press', 'shadowboxing']
+    },
+    biceps: {
+      name: 'Biceps',
+      side: 'Front',
+      role: 'Elbow flexion and forearm supination — drives all chin-ups and pulling power.',
+      tip: 'Control the lowering phase (2–3s eccentric) on chin-ups and curls.',
+      exerciseIds: ['chinups', 'pullups', 'inverted_rows', 'db_hammer_curl', 'db_row']
+    },
+    forearms: {
+      name: 'Forearms & Grip',
+      side: 'Front',
+      role: 'Grip endurance for pull-ups, hanging raises, deadlifts, and calisthenics holds.',
+      tip: 'Dead hangs and hammer curls build rock-solid grip and thicker forearms.',
+      exerciseIds: ['pullups', 'chinups', 'hanging_leg_raise', 'db_hammer_curl', 'jump_rope', 'kb_swing']
+    },
+    abs: {
+      name: 'Abs (Rectus Abdominis)',
+      side: 'Front',
+      role: 'Spinal flexion, pelvic tilt, and bracing stability in every compound lift & skill.',
+      tip: 'Posteriorly tilt your pelvis (tuck tailbone) instead of just swinging your legs.',
+      exerciseIds: ['hollow_hold', 'hanging_leg_raise', 'parallettes_lsit', 'plank_saw', 'mountain_climbers']
+    },
+    obliques: {
+      name: 'Obliques & Side Core',
+      side: 'Front',
+      role: 'Rotational power, lateral flexion, and waist tightening anti-rotation stability.',
+      tip: 'Keep hips square and breathe steadily through holds and unilateral rows.',
+      exerciseIds: ['hollow_hold', 'plank_saw', 'mountain_climbers', 'kb_row', 'db_row', 'burpees']
+    },
+    quads: {
+      name: 'Quads (Thighs)',
+      side: 'Front',
+      role: 'Knee extension and explosive jumping power for squats, lunges, and sprints.',
+      tip: 'Allow knees to track smoothly over toes with full depth and grounded heels.',
+      exerciseIds: ['bw_squats', 'bulgarian_split_squat', 'jump_squats', 'db_goblet_squat', 'bb_back_squat', 'high_knees', 'bike_intervals', 'stair_sprints']
+    },
+    calves: {
+      name: 'Calves',
+      side: 'Front',
+      role: 'Ankle plantar flexion, bounce, sprint power, and lower-leg aesthetics.',
+      tip: 'Pause at the top contraction and use full stretch on jump rope and stairs.',
+      exerciseIds: ['jump_rope', 'jumping_jacks', 'high_knees', 'stair_sprints', 'treadmill_incline', 'jump_squats']
+    },
+    traps: {
+      name: 'Traps & Upper Neck',
+      side: 'Back',
+      role: 'Stabilizes the shoulder girdle during pulling, pressing, and heavy hinges.',
+      tip: 'Squeeze shoulder blades cleanly together without craning your neck forward.',
+      exerciseIds: ['towel_door_row', 'banded_pull_apart', 'ring_face_pull', 'bb_row', 'db_row']
+    },
+    rear_delts: {
+      name: 'Rear Delts',
+      side: 'Back',
+      role: 'Balances shoulder posture, pulls arms back, and creates thick 3D upper back.',
+      tip: 'Think about pushing elbows wide and pausing 1–2s at peak squeeze.',
+      exerciseIds: ['towel_door_row', 'banded_pull_apart', 'ring_face_pull', 'inverted_rows']
+    },
+    lats: {
+      name: 'Lats (V-Taper Back)',
+      side: 'Back',
+      role: 'Primary vertical & horizontal pulling muscle — creates wide V-taper aesthetics.',
+      tip: 'Initiate every pull-up by depressing shoulders down before bending elbows.',
+      exerciseIds: ['pullups', 'chinups', 'banded_pullups', 'db_row', 'bb_row', 'kb_row', 'superman_pull', 'rowing_intervals']
+    },
+    upper_back: {
+      name: 'Upper / Mid Back',
+      side: 'Back',
+      role: 'Scapular retraction, posture alignment, and row lockout strength.',
+      tip: 'Keep chest proud and hold the bar/rings close for a full second at the top.',
+      exerciseIds: ['inverted_rows', 'australian_pullups', 'bb_row', 'db_row', 'banded_pull_apart', 'rowing_intervals']
+    },
+    triceps: {
+      name: 'Triceps',
+      side: 'Back',
+      role: 'Elbow extension — drives lockout on push-ups, dips, handstands, and presses.',
+      tip: 'Keep elbows tucked cleanly close on diamond push-ups and upright dips.',
+      exerciseIds: ['diamond_pushups', 'parallel_bar_dips', 'ring_dips', 'pushups', 'pike_pushups', 'db_overhead_press']
+    },
+    lower_back: {
+      name: 'Lower Back (Erectors)',
+      side: 'Back',
+      role: 'Maintains neutral spine under hinges, rows, swings, and athletic movement.',
+      tip: 'Brace 360° around your waist and avoid hyperextending at the top.',
+      exerciseIds: ['superman_pull', 'bb_rdl', 'db_rdl', 'kb_swing', 'bb_row', 'glute_bridge']
+    },
+    glutes: {
+      name: 'Glutes',
+      side: 'Back',
+      role: 'Powerful hip extension for sprints, squats, hinges, and pelvic alignment.',
+      tip: 'Drive through full feet / heels and lock hips cleanly at the top.',
+      exerciseIds: ['glute_bridge', 'bulgarian_split_squat', 'kb_swing', 'db_rdl', 'bb_rdl', 'bb_back_squat', 'stair_sprints', 'treadmill_incline']
+    },
+    hamstrings: {
+      name: 'Hamstrings',
+      side: 'Back',
+      role: 'Hip extension and knee flexion — protects knees and powers explosive speed.',
+      tip: 'Push hips straight back slowly until you feel a crisp deep hamstring stretch.',
+      exerciseIds: ['db_rdl', 'bb_rdl', 'nordic_negatives', 'glute_bridge', 'kb_swing', 'stair_sprints']
+    }
+  },
 
   skills: [
     {

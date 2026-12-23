@@ -63,7 +63,17 @@
       fatigueExercises: [...DEFAULT_FATIGUE_EXERCISES],
       activeFatigueEx: 'Push-Ups',
       fatigueSets: {}, // { 'YYYY-MM-DD': [ { id, exercise, reps, rpe, time } ] }
-      keepPhotosOnSave: true
+      keepPhotosOnSave: true,
+      bodyProfile: {
+        sex: 'male',
+        age: '',
+        height: '',
+        weight: '',
+        waist: '',
+        neck: '',
+        hip: '',
+        activity: 1.55
+      }
     };
   }
 
@@ -244,6 +254,7 @@
     dashboard: 'Overview',
     physique: 'Physique Lab',
     routine: 'Smart Routine',
+    bodymap: 'Body Map',
     skills: 'Calisthenics Skills',
     fatigue: 'Fatigue Counter'
   };
@@ -259,6 +270,7 @@
 
     document.getElementById('pageTitle').textContent = VIEW_TITLES[viewId] || 'Ascend';
     if (viewId === 'dashboard') renderDashboard();
+    if (viewId === 'bodymap') renderBodyMap();
   }
 
   function bindNavigation() {
@@ -1016,6 +1028,10 @@
         return ['Legs', 'Core'];
       case 'Full Body':
       case 'Conditioning':
+        return ['Push', 'Pull', 'Legs', 'Core'];
+      case 'Fat Loss HIIT':
+      case 'Zone 2 / LISS':
+        return ['Cardio', 'Core'];
       default:
         return ['Push', 'Pull', 'Legs', 'Core'];
     }
@@ -1666,7 +1682,7 @@
   }
 
   // ===================== NATIVE WIDGET BRIDGE & AUTO UPDATE CHECK =====================
-  const APP_VERSION = '1.2.0';
+  const APP_VERSION = '1.3.0';
   const GITHUB_RELEASES_API = 'https://api.github.com/repos/vaiibhav770/Body/releases/latest';
 
   function syncNativeWidget() {
@@ -1738,19 +1754,390 @@
     }
   }
 
+  // ===================== BODY METRICS & SMART CARDIO ADVISOR =====================
+  function computeBodyMetrics(profile) {
+    const h = parseFloat(profile.height);
+    const w = parseFloat(profile.weight);
+    const age = parseFloat(profile.age) || 24;
+    const waist = parseFloat(profile.waist);
+    const neck = parseFloat(profile.neck);
+    const hip = parseFloat(profile.hip);
+    const sex = profile.sex === 'female' ? 'female' : 'male';
+    const act = parseFloat(profile.activity) || 1.55;
+
+    if (!Number.isFinite(h) || !Number.isFinite(w) || h <= 0 || w <= 0) {
+      return null;
+    }
+
+    const hm = h / 100;
+    const bmi = w / (hm * hm);
+    let bmiLabel = 'Healthy range';
+    if (bmi < 18.5) bmiLabel = 'Underweight';
+    else if (bmi >= 25 && bmi < 30) bmiLabel = 'Slightly elevated';
+    else if (bmi >= 30) bmiLabel = 'High (fat-loss focus)';
+
+    // US Navy Body Fat % when measurements are available
+    let bf = null;
+    let bfSource = 'BMI estimate';
+    if (sex === 'male' && Number.isFinite(waist) && Number.isFinite(neck) && waist > neck) {
+      bf = 495 / (1.0324 - 0.19077 * Math.log10(waist - neck) + 0.15456 * Math.log10(h)) - 450;
+      bfSource = 'US Navy formula';
+    } else if (sex === 'female' && Number.isFinite(waist) && Number.isFinite(neck) && Number.isFinite(hip) && waist + hip > neck) {
+      bf = 495 / (1.29579 - 0.35004 * Math.log10(waist + hip - neck) + 0.22100 * Math.log10(h)) - 450;
+      bfSource = 'US Navy formula';
+    } else {
+      // Rough Deurenberg BMI-based estimate (always labeled as rough!)
+      const sexFlag = sex === 'male' ? 1 : 0;
+      bf = 1.2 * bmi + 0.23 * age - 10.8 * sexFlag - 5.4;
+      bfSource = 'Rough BMI est. (add waist/neck)';
+    }
+    bf = Math.max(4, Math.min(55, bf));
+
+    const fatKg = (w * bf) / 100;
+    const leanKg = w - fatKg;
+
+    // Mifflin-St Jeor BMR & TDEE
+    const bmr = 10 * w + 6.25 * h - 5 * age + (sex === 'male' ? 5 : -161);
+    const tdee = Math.round(bmr * act);
+
+    return { bmi, bmiLabel, bf, bfSource, fatKg, leanKg, tdee, sex };
+  }
+
+  function renderBodyAdvisor() {
+    const bp = state.bodyProfile || {};
+    const m = computeBodyMetrics(bp);
+
+    const outBmi = document.getElementById('outBmi');
+    const outBmiLbl = document.getElementById('outBmiLabel');
+    const outBf = document.getElementById('outBodyFat');
+    const outBfLbl = document.getElementById('outBfLabel');
+    const outLF = document.getElementById('outLeanFat');
+    const outTdee = document.getElementById('outTdee');
+    const outGoal = document.getElementById('outCalGoal');
+    const recTitle = document.getElementById('cardioRecTitle');
+    const recBody = document.getElementById('cardioRecBody');
+    if (!outBmi) return;
+
+    if (!m) {
+      outBmi.textContent = '—';
+      outBmiLbl.textContent = 'Enter height & weight';
+      outBf.textContent = '—';
+      outBfLbl.textContent = 'Add waist & neck for Navy %';
+      outLF.textContent = '—';
+      outTdee.textContent = '—';
+      outGoal.textContent = 'Maintenance estimate';
+      recTitle.textContent = 'Fill in your stats above for a tailored fat-loss & cardio plan';
+      recBody.textContent = 'Once entered, Ascend calculates whether to focus on Fat Loss (Zone 2 + HIIT), Body Recomp, or Conditioning — and matches cardio sessions to your equipment.';
+      return;
+    }
+
+    outBmi.textContent = m.bmi.toFixed(1);
+    outBmiLbl.textContent = m.bmiLabel;
+    outBf.textContent = `${m.bf.toFixed(1)}%`;
+    outBfLbl.textContent = m.bfSource;
+    outLF.textContent = `${m.leanKg.toFixed(1)} / ${m.fatKg.toFixed(1)}`;
+    outTdee.textContent = `${m.tdee} kcal`;
+
+    const highBf = m.sex === 'male' ? m.bf >= 22 : m.bf >= 30;
+    const modBf = m.sex === 'male' ? m.bf >= 15 : m.bf >= 23;
+
+    if (highBf) {
+      outGoal.textContent = `Fat-loss target: ~${m.tdee - 450} kcal/day`;
+      recTitle.textContent = 'Priority: Sustainable Fat Loss (Zone 2 + Light HIIT)';
+      recBody.textContent = 'Aim for 4× 35-min Zone 2 sessions (Brisk Walk, Incline Treadmill, or steady Cycle) + 1–2× 12-min low-impact HIIT/week, plus 9k–10k daily steps while keeping protein high.';
+    } else if (modBf) {
+      outGoal.textContent = `Recomp target: ~${m.tdee - 250} kcal/day`;
+      recTitle.textContent = 'Priority: Body Recomposition (Strength + Mixed Cardio)';
+      recBody.textContent = 'Pair your lifting/calisthenics split with 2× 25-min Zone 2 + 1–2× 15-min HIIT (Jump Rope, Mountain Climbers, Shadowboxing, or Rowing intervals) and 8k daily steps.';
+    } else {
+      outGoal.textContent = `Lean build: ~${m.tdee + 200} kcal/day`;
+      recTitle.textContent = 'Priority: Conditioning & Lean Maintenance';
+      recBody.textContent = 'You’re already lean! Keep cardio light (2× 20-min Zone 2 or 1× sharp HIIT session/week) so you build muscle & calisthenics strength while protecting heart health.';
+    }
+  }
+
+  function bindBodyAdvisor() {
+    const map = [
+      ['metaSex', 'sex'],
+      ['metaAge', 'age'],
+      ['metaHeight', 'height'],
+      ['metaWeight', 'weight'],
+      ['metaWaist', 'waist'],
+      ['metaNeck', 'neck'],
+      ['metaHip', 'hip'],
+      ['metaActivity', 'activity']
+    ];
+    if (!state.bodyProfile) state.bodyProfile = {};
+
+    map.forEach(([elId, key]) => {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      if (state.bodyProfile[key] !== undefined && state.bodyProfile[key] !== '') {
+        el.value = state.bodyProfile[key];
+      }
+      el.addEventListener('input', () => {
+        state.bodyProfile[key] = el.value;
+        saveState();
+        renderBodyAdvisor();
+      });
+      el.addEventListener('change', () => {
+        state.bodyProfile[key] = el.value;
+        saveState();
+        renderBodyAdvisor();
+      });
+    });
+
+    const jumpBtn = document.getElementById('jumpToCardioBtn');
+    if (jumpBtn) {
+      jumpBtn.addEventListener('click', () => {
+        state.routineId = 'cardio';
+        state.dayFocus = 'Fat Loss HIIT';
+        saveState();
+        renderRoutineControls();
+        generateRoutinePlan(false);
+        switchView('routine');
+      });
+    }
+  }
+
+  // ===================== HIIT / CARDIO INTERVAL TIMER =====================
+  let hiitInterval = null;
+  let hiitRunning = false;
+  let hiitPhase = 'work'; // 'work' | 'rest'
+  let hiitRound = 0;
+  let hiitTimeLeft = 40;
+  let hiitTotalPhaseSec = 40;
+
+  function readHiitConfig() {
+    const work = Math.max(5, parseInt(document.getElementById('hiitWorkSec')?.value, 10) || 40);
+    const rest = Math.max(5, parseInt(document.getElementById('hiitRestSec')?.value, 10) || 20);
+    const rounds = Math.max(1, parseInt(document.getElementById('hiitRounds')?.value, 10) || 8);
+    return { work, rest, rounds };
+  }
+
+  function renderHiitTimer() {
+    const { rounds } = readHiitConfig();
+    const disp = document.getElementById('hiitTimerDisplay');
+    const badge = document.getElementById('hiitRoundBadge');
+    const phaseTxt = document.getElementById('hiitPhaseText');
+    const fill = document.getElementById('hiitProgressFill');
+    if (!disp) return;
+
+    disp.textContent = formatTime(Math.max(0, hiitTimeLeft));
+    disp.style.color = hiitPhase === 'work' ? 'var(--accent)' : 'var(--teal)';
+    badge.textContent = `Round ${hiitRound} / ${rounds}`;
+    phaseTxt.textContent = !hiitRunning && hiitRound === 0
+      ? 'Ready — configure work, rest & rounds below.'
+      : (hiitPhase === 'work' ? 'WORK — Push the pace!' : 'REST — Catch your breath');
+    const pct = hiitTotalPhaseSec > 0 ? (hiitTimeLeft / hiitTotalPhaseSec) * 100 : 0;
+    fill.style.width = `${pct}%`;
+    fill.style.background = hiitPhase === 'work' ? 'var(--accent)' : 'var(--teal)';
+  }
+
+  function stopHiit() {
+    clearInterval(hiitInterval);
+    hiitInterval = null;
+    hiitRunning = false;
+    const btn = document.getElementById('hiitStartPauseBtn');
+    if (btn) btn.textContent = 'Start';
+  }
+
+  function resetHiit() {
+    stopHiit();
+    const { work } = readHiitConfig();
+    hiitPhase = 'work';
+    hiitRound = 0;
+    hiitTimeLeft = work;
+    hiitTotalPhaseSec = work;
+    renderHiitTimer();
+  }
+
+  function bindHiitTimer() {
+    const startBtn = document.getElementById('hiitStartPauseBtn');
+    const resetBtn = document.getElementById('hiitResetBtn');
+    if (!startBtn || !resetBtn) return;
+
+    startBtn.addEventListener('click', () => {
+      if (hiitRunning) {
+        stopHiit();
+        return;
+      }
+      const cfg = readHiitConfig();
+      if (hiitRound === 0) {
+        hiitRound = 1;
+        hiitPhase = 'work';
+        hiitTimeLeft = cfg.work;
+        hiitTotalPhaseSec = cfg.work;
+      }
+      hiitRunning = true;
+      startBtn.textContent = 'Pause';
+      renderHiitTimer();
+
+      hiitInterval = setInterval(() => {
+        hiitTimeLeft--;
+        if (hiitTimeLeft <= 0) {
+          playBeep();
+          const c = readHiitConfig();
+          if (hiitPhase === 'work') {
+            if (hiitRound >= c.rounds) {
+              stopHiit();
+              hiitTimeLeft = 0;
+              logActivity(2);
+              showToast('HIIT cardio complete! Streak updated 🔥');
+              renderHiitTimer();
+              return;
+            }
+            hiitPhase = 'rest';
+            hiitTimeLeft = c.rest;
+            hiitTotalPhaseSec = c.rest;
+          } else {
+            hiitRound++;
+            hiitPhase = 'work';
+            hiitTimeLeft = c.work;
+            hiitTotalPhaseSec = c.work;
+          }
+        }
+        renderHiitTimer();
+      }, 1000);
+    });
+
+    resetBtn.addEventListener('click', resetHiit);
+    ['hiitWorkSec', 'hiitRestSec', 'hiitRounds'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('change', () => { if (!hiitRunning) resetHiit(); });
+    });
+    renderHiitTimer();
+  }
+
+  // ===================== INTERACTIVE MUSCLE BODY MAP =====================
+  let activeBodySide = 'Front';
+  let activeMuscleId = 'chest';
+
+  function renderBodyMap() {
+    const frontSvg = document.getElementById('bodySvgFront');
+    const backSvg = document.getElementById('bodySvgBack');
+    if (!frontSvg || !backSvg) return;
+
+    frontSvg.classList.toggle('hidden', activeBodySide !== 'Front');
+    backSvg.classList.toggle('hidden', activeBodySide !== 'Back');
+
+    document.querySelectorAll('.muscle-part').forEach((part) => {
+      part.classList.toggle('active', part.dataset.muscle === activeMuscleId);
+    });
+
+    const groups = DATA.muscleGroups || {};
+    const sideMuscles = Object.entries(groups).filter(([, m]) => m.side === activeBodySide);
+    if (!groups[activeMuscleId] || groups[activeMuscleId].side !== activeBodySide) {
+      activeMuscleId = sideMuscles[0]?.[0] || 'chest';
+    }
+
+    // Quick muscle selector pills
+    const chipsEl = document.getElementById('muscleQuickChips');
+    chipsEl.innerHTML = '';
+    sideMuscles.forEach(([id, m]) => {
+      const btn = document.createElement('button');
+      btn.className = `chip${activeMuscleId === id ? ' active' : ''}`;
+      btn.textContent = m.name.split(' ')[0];
+      btn.addEventListener('click', () => {
+        activeMuscleId = id;
+        renderBodyMap();
+      });
+      chipsEl.appendChild(btn);
+    });
+
+    const sel = groups[activeMuscleId];
+    if (!sel) return;
+
+    document.getElementById('muscleSideBadge').textContent = `${sel.side.toUpperCase()} MUSCLE GROUP`;
+    document.getElementById('muscleTitle').textContent = sel.name;
+    document.getElementById('muscleRole').textContent = sel.role;
+    document.getElementById('muscleTip').textContent = sel.tip;
+
+    // Match exercises strictly against user's selected equipment (fallback shows all labeled)
+    const allForMuscle = sel.exerciseIds
+      .map((id) => DATA.exercises.find((e) => e.id === id))
+      .filter(Boolean);
+    const matched = allForMuscle.filter(hasRequiredEquipment);
+    const displayList = matched.length ? matched : allForMuscle;
+
+    document.getElementById('muscleEquipNote').textContent = matched.length
+      ? `${matched.length} matched to your gear`
+      : 'Showing all (enable gear in Routine)';
+
+    const listEl = document.getElementById('muscleExerciseList');
+    listEl.innerHTML = '';
+    displayList.forEach((ex) => {
+      const eqLabels = ex.requires.length
+        ? ex.requires.map((id) => DATA.equipmentOptions.find((e) => e.id === id)?.label || id)
+        : ['Bodyweight'];
+      const row = document.createElement('div');
+      row.className = 'muscle-ex-row';
+      row.innerHTML = `
+        <div class="muscle-ex-row-top">
+          <span class="muscle-ex-name">${escapeHtml(ex.name)}</span>
+          <span class="badge badge-green">${escapeHtml(eqLabels.join(', '))}</span>
+        </div>
+        <p class="ex-cue">${escapeHtml(ex.cue)}</p>
+        <div class="panel-actions" style="margin-top:4px;">
+          ${ex.fatigueName ? `<button class="btn-ghost-sm btn-bm-fatigue" data-name="${escapeHtml(ex.fatigueName)}">Track in Counter →</button>` : ''}
+          <button class="btn-secondary btn-bm-log" style="padding:5px 10px; font-size:0.75rem;">Log Set (+Streak)</button>
+        </div>
+      `;
+      const fBtn = row.querySelector('.btn-bm-fatigue');
+      if (fBtn) {
+        fBtn.addEventListener('click', () => {
+          const name = fBtn.dataset.name;
+          if (!state.fatigueExercises.includes(name)) state.fatigueExercises.push(name);
+          state.activeFatigueEx = name;
+          saveState();
+          renderFatigueSection();
+          switchView('fatigue');
+        });
+      }
+      row.querySelector('.btn-bm-log').addEventListener('click', () => {
+        logActivity(1);
+        showToast(`Logged ${ex.name}! Streak updated 🔥`);
+      });
+      listEl.appendChild(row);
+    });
+  }
+
+  function bindBodyMap() {
+    document.querySelectorAll('#bodySideToggle .seg-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#bodySideToggle .seg-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeBodySide = btn.dataset.side;
+        renderBodyMap();
+      });
+    });
+
+    document.querySelectorAll('.muscle-part').forEach((part) => {
+      part.addEventListener('click', () => {
+        activeMuscleId = part.dataset.muscle;
+        renderBodyMap();
+      });
+    });
+  }
+
   // ===================== BOOT =====================
   function init() {
     bindNavigation();
     bindPhysiqueLab();
+    bindBodyAdvisor();
     bindRoutineBuilder();
+    bindHiitTimer();
+    bindBodyMap();
     bindSkills();
     bindFatigueCounter();
     bindModalsAndQuickActions();
 
     renderDashboard();
     renderPhysiqueLab();
+    renderBodyAdvisor();
     renderRoutineControls();
     generateRoutinePlan(false);
+    renderBodyMap();
     renderSkillsGrid();
     renderFatigueSection();
     renderTimer();
