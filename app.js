@@ -1663,7 +1663,7 @@
   }
 
   // ===================== NATIVE WIDGET BRIDGE & AUTO UPDATE CHECK =====================
-  const APP_VERSION = '1.0.0';
+  const APP_VERSION = '1.1.0';
   const GITHUB_RELEASES_API = 'https://api.github.com/repos/vaiibhav770/Body/releases/latest';
 
   function syncNativeWidget() {

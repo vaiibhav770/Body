@@ -1,6 +1,6 @@
 {
   "name": "upgrated-physique-calisthenics",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Zero-retention physique tracker, equipment-aware routine builder, calisthenics skills academy, streak system, and fatigue counter.",
   "scripts": {
