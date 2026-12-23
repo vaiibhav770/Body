@@ -15,12 +15,33 @@ android {
         versionName = "1.3.0"
     }
 
+    val keystorePath = System.getenv("ASCEND_KEYSTORE_PATH")
+    val resolvedKeystore = if (!keystorePath.isNullOrBlank()) rootProject.file(keystorePath) else null
+    val hasReleaseKey = resolvedKeystore != null && resolvedKeystore.exists()
+
+    signingConfigs {
+        if (hasReleaseKey && resolvedKeystore != null) {
+            create("release") {
+                storeFile = resolvedKeystore
+                storePassword = System.getenv("ASCEND_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("KEY_ALIAS") ?: System.getenv("ASCEND_KEY_ALIAS")
+                keyPassword = System.getenv("ASCEND_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
+            if (hasReleaseKey) {
+                signingConfig = signingConfigs.getByName("release")
+            }
         }
         debug {
             applicationIdSuffix = ""
+            if (hasReleaseKey) {
+                signingConfig = signingConfigs.getByName("release")
+            }
         }
     }
 
