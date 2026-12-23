@@ -31,14 +31,18 @@ jobs:
           java-version: '17'
 
       - name: Install Expo dependencies
-        run: npm install --legacy-peer-deps
+        run: |
+          npm install --legacy-peer-deps
+          npx expo install --fix
 
       - name: Generate Android project (Expo Prebuild)
         run: npx expo prebuild --platform android --non-interactive --clean
 
       - name: Build Debug APK
         working-directory: ascend-expo/android
-        run: ./gradlew assembleDebug --no-daemon
+        run: |
+          chmod +x ./gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
 
       - name: Rename APK
         working-directory: .
